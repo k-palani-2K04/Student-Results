@@ -10,6 +10,7 @@ const CSV_FILE = path.join(__dirname, "student_data.csv");
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use(express.static("public"));
 
 function getGradePoint(marks) {
   if (marks >= 90) return { gp: 10, grade: "A+" };
@@ -76,6 +77,9 @@ function loadStudentsFromCSV(filename = CSV_FILE) {
       });
   });
 }
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"));
+});
 
 app.get("/student/:roll_number", (req, res) => {
   const roll = (req.params.roll_number || "").toUpperCase();
